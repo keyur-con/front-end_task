@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Transaction task</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="form_body">
+    <button id="modalBtn" class="btn-primary">Add New Transaction</button>
+    <button id="viewDashbtn" class="viewDashbtn">View Dashboard</button>
+    <div id="transactionModal" class="modal">
+      <div class="modal-box">
+        <h2>Transaction Entry</h2>
+
+        <form id="myForm">
+          <div class="form-group">
+            <label> Transaction Date</label>
+            <input type="date" id="userdate" />
+            <span id="dateError" class="err-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label> Customer / Vendor</label>
+            <select id="Customer" name="Customer">
+              <option value="">Choose Options...</option>
+              <!-- <option value="Acme Corp">Acme Corp</option>
+                            <option value="Tech Solutions Inc">Tech Solutions Inc</option>
+                            <option value="Global Ventures">Global Ventures</option> -->
+            </select>
+            <span id="customerError" class="err-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label> Amount</label>
+            <input
+              type="number"
+              id="Amount"
+              name="Amount"
+              min="0"
+              placeholder="0.00"
+            />
+            <span id="amountError" class="err-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label> Category</label>
+            <select id="Category" name="Category">
+              <option value="">Choose Options...</option>
+              <!-- <option value="Office Supplies">Office Supplies</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Software">Software</option> -->
+            </select>
+            <span id="categoryError" class="err-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label> Memo</label>
+            <textarea
+              id="Memo"
+              name="Memo"
+              rows="3"
+              maxlength="250"
+              placeholder="Memo..."
+            ></textarea>
+            <span id="memoError" class="err-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label> Class</label>
+            <select id="Class" name="Class">
+              <option value="">Choose Options...</option>
+              <!-- <option value="Marketing">Marketing</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Sales">Sales</option>
+                            <option value="IT">IT</option> -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label> Location</label>
+            <select id="Location" name="Location">
+              <option value="">Choose Options...</option>
+              <!-- <option value="New York Office">New York Office</option>
+                            <option value="London Office">London Office</option>
+                            <option value="Remote">Remote</option> -->
+            </select>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="cancelBtn" class="btn-danger">
+              Cancel
+            </button>
+            <button type="submit" class="btn-success">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="dropdown.js"></script>
+    <script src="validation.js"></script>
+  </body>
+</html>

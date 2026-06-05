@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <div class="sidebar">
+            <h2>Filters</h2>
+
+            <ul>
+                <li>
+                    <button class="filter-btn active" data-filter="all">
+                        All Records
+                        <span class="badge" id="badge-all">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="filter-btn" data-filter="class">
+                        <i class="fa-solid fa-chart-simple"></i>Missing Class
+                        <span class="badge" id="badge-class">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="filter-btn" data-filter="location">
+                        <i class="fa-solid fa-map-pin"></i>Missing Location
+                        <span class="badge" id="badge-location">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="filter-btn" data-filter="memo">
+                        <i class="fa-regular fa-clipboard"></i>Missing Memo
+                        <span class="badge" id="badge-memo">0</span>
+                    </button>
+                </li>
+            </ul>
+
+            <a href="/" class="backToForm"> Back to Form</a>
+        </div>
+
+        
+        <div class="main-area">
+
+            <div class="top-bar">
+                <h1 id="page-title">All Transactions</h1>
+                <span id="record-count"></span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-sort="transactionDate">Date <span class="sort-arrow"></span> </th>
+                            <th>Customer</th>
+                            <th data-sort="amount">Amount <span class="sort-arrow"></span> </th>
+                            <th>Category</th>
+                            <th>Class</th>
+                            <th>Location</th>
+                            <th>Memo</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        
+                    </tbody>
+                </table>
+
+
+                <div class="pagination-container" id="pagination-controls"></div>
+                <p id="empty-msg" style="display:none;">No records found for this filter.</p>
+            </div>
+
+        </div>
+    </div>
+    <div id="editModal" class="modal">
+        <div class="modal-box">
+            <h2>Edit Transaction</h2>
+ 
+            <div class="form-group">
+                <label>Transaction Date</label>
+                <input type="date" id="edit-date">
+                <span id="editDateErr" class="err-msg"></span>
+            </div>
+ 
+            <div class="form-group">
+                <label>Customer / Vendor</label>
+                <select id="edit-customer">
+                    <option value="">Choose Options...</option>
+                    <!-- <option value="Acme Corp">Acme Corp</option>
+                    <option value="Tech Solutions Inc">Tech Solutions Inc</option>
+                    <option value="Global Ventures">Global Ventures</option> -->
+                </select>
+                <span id="edit-customerError" class="err-msg"></span>
+            </div>
+ 
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" id="edit-amount" min="0" placeholder="0.00">
+                <span id="edit-amountError" class="err-msg"></span>
+            </div>
+ 
+            <div class="form-group">
+                <label>Category</label>
+                <select id="edit-category">
+                    <option value="">Choose Options...</option>
+                    <!-- <option value="Office Supplies">Office Supplies</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Software">Software</option> -->
+                </select>
+                <span id="edit-categoryError" class="err-msg"></span>
+            </div>
+ 
+            <div class="form-group">
+                <label>Memo</label>
+                <textarea id="edit-memo" rows="3" maxlength="250" placeholder="Memo..."></textarea>
+            </div>
+ 
+            <div class="form-group">
+                <label>Class</label>
+                <select id="edit-class">
+                    <option value="">Choose Options...</option>
+                    <!-- <option value="Marketing">Marketing</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Sales">Sales</option>
+                    <option value="IT">IT</option> -->
+                </select>
+            </div>
+ 
+            <div class="form-group">
+                <label>Location</label>
+                <select id="edit-location">
+                    <option value="">Choose Options...</option>
+                    <!-- <option value="New York Office">New York Office</option>
+                    <option value="London Office">London Office</option>
+                    <option value="Remote">Remote</option> -->
+                </select>
+            </div>
+ 
+            <div class="actions-row">
+                <button type="button" id="cancelEditBtn" class="btn-danger">Cancel</button>
+                <button type="button" id="saveEditBtn" class="btn-success">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    <script src="dropdown.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
